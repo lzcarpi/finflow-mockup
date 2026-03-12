@@ -1,0 +1,45 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd \"D:\\\\Antigravity\\\\Teste Controle Financeiro mockup\" && echo \"0\" | npx aiox-core install 2>&1)",
+      "Bash(npx aiox-core:*)",
+      "Bash(cat > \"D:\\\\Antigravity\\\\Teste Controle Financeiro mockup\\\\.gitignore\" << 'EOF'\n# ========================================\n# FinFlow — gitignore\n# ========================================\n\n# AIOX Local Configuration\n.aiox-core/local/\n.aiox-core/*.local.yaml\n.aiox-core/logs/\n.aiox-core/cache/\n\n# Environment Files\n.env\n.env.local\n.env.*.local\n\n# IDE & Editor\n.vscode/settings.json\n.vscode/*.code-workspace\n.idea/\n*.sublime-workspace\n\n# OS Files\n.DS_Store\n.DS_Store?\n._*\nThumbs.db\ndesktop.ini\n\n# Logs\nlogs/\n*.log\n\n# Temporary Files\ntmp/\ntemp/\n*.tmp\n*.temp\n*.swp\n*~\n\n# Backup Files\n*.bak\n*.backup\n*.orig\nEOF)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"D:\\\\Antigravity\\\\Teste Controle Financeiro mockup\\\\.claude\\\\hooks\\\\code-intel-pretool.cjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"D:\\\\Antigravity\\\\Teste Controle Financeiro mockup\\\\.claude\\\\hooks\\\\precompact-session-digest.cjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"D:\\\\Antigravity\\\\Teste Controle Financeiro mockup\\\\.claude\\\\hooks\\\\synapse-engine.cjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
